@@ -1,5 +1,4 @@
 /* Shared by the case study pages. Palette and type match index.html. */
-@view-transition{navigation:auto}
 :root{color-scheme:light;--ground:#e9eae9;--ink:#151614;--soft:#5b5f5b;--line:#d3d6d2;--red:#d42f23;--green:#2d7a58;--gap:10px;--r:22px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 "Host Grotesk","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -41,4 +40,4 @@ main{padding:0 var(--gap) var(--gap)}
  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
  @keyframes rise{from{transform:translateY(60px) scale(.96);opacity:.25}}
 }}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}@view-transition{navigation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

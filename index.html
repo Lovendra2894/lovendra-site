@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
-@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 :root{color-scheme:light;--ground:#e9eae9;--ink:#151614;--soft:#5b5f5b;--white:#fff;--red:#d42f23;--blue:#bcd5e6;--yellow:#f3c63f;--gap:10px;--r:22px;--pad:24px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -205,7 +205,7 @@ dialog .x svg{width:16px}
  .lines i{transform-origin:0 50%;animation:line linear both;animation-timeline:view();animation-range:entry 60% cover 45%}
  @keyframes line{from{transform:scaleX(0)}}
 }}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
