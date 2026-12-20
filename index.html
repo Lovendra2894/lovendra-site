@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
+@view-transition{navigation:auto}
 :root{color-scheme:light;--ground:#e9eae9;--ink:#151614;--soft:#5b5f5b;--white:#fff;--red:#d42f23;--blue:#bcd5e6;--yellow:#f3c63f;--gap:10px;--r:22px;--pad:24px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -55,10 +56,11 @@ main{display:grid;gap:var(--gap);align-content:start;padding:var(--gap) var(--ga
 .t p{max-width:46ch}
 .s43{grid-column:span 4;grid-row:span 3}.s23{grid-column:span 2;grid-row:span 3}.s64{grid-column:span 6;grid-row:span 4}.s44{grid-column:span 4;grid-row:span 4}.s22{grid-column:span 2;grid-row:span 2}.s33{grid-column:span 3;grid-row:span 3}.s62{grid-column:span 6;grid-row:span 2}
 .more{align-self:flex-start;background:none;border:0;padding:6px 0;min-height:36px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+a.more{display:inline-flex;align-items:center;color:inherit}
 .more:hover{text-decoration-thickness:2px}
 
 /* upgrades */
-#up{background:var(--red);color:#fff;container-type:size;padding:var(--pad)}
+#up{view-transition-name:up;background:var(--red);color:#fff;container-type:size;padding:var(--pad)}
 #up :focus-visible{outline-color:#fff}
 #up .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
 .tabs{display:flex;flex:none;gap:0;justify-content:flex-end}
@@ -121,9 +123,9 @@ main{display:grid;gap:var(--gap);align-content:start;padding:var(--gap) var(--ga
 .seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 
 /* payouts */
-#pay{background:#2D7A58;color:#fff;justify-content:space-between}
-#pay>img{position:absolute;left:0;top:7%;width:100%;height:93%;object-fit:cover;object-position:37% 50%;mask-image:linear-gradient(#0000,#000 70px)}
-#pay>*:not(img){position:relative}
+#pay{view-transition-name:pay;background:#2D7A58;color:#fff;justify-content:space-between}
+#pay>img,#pay>canvas{position:absolute;left:0;top:7%;width:100%;height:93%;object-fit:cover;object-position:37% 50%;mask-image:linear-gradient(#0000,#000 70px)}
+#pay>div{position:relative}
 #pay h2{font-size:clamp(30px,2.9vw,42px);max-width:11em}
 .till{background:#fff;color:var(--ink);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
 .till output{display:block;font-weight:500;line-height:1.35}
@@ -193,11 +195,17 @@ dialog .x svg{width:16px}
  #shop .items{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .item:first-child{grid-column:span 2}.item .pic{aspect-ratio:1;flex:none}.item:first-child .pic{aspect-ratio:1.5}
  .bench{padding:20px}.bench p{flex-basis:100%}.bench input[type=range]{width:150px}
- #pay{height:680px}#pay>img{top:60px;height:calc(100% - 100px);object-position:46% 50%;mask-image:linear-gradient(#0000,#000 80px,#000 80%,#0000)}.till{grid-template-columns:minmax(0,1fr)}
+ #pay{height:680px}#pay>img,#pay>canvas{top:60px;height:calc(100% - 100px);object-position:46% 50%;mask-image:linear-gradient(#0000,#000 80px,#000 80%,#0000)}.till{grid-template-columns:minmax(0,1fr)}
  .s22{min-height:280px}.s33{min-height:400px}
  #bye h2{font-size:5.9vw}#team ul{font-size:38px}#mr h2{font-size:84px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .t{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+ @keyframes rise{from{transform:translateY(72px) scale(.94);opacity:.2}}
+ .lines i{transform-origin:0 50%;animation:line linear both;animation-timeline:view();animation-range:entry 60% cover 45%}
+ @keyframes line{from{transform:scaleX(0)}}
+}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -215,7 +223,7 @@ dialog .x svg{width:16px}
 <main>
   <div class="wall">
   <section class="t s43" id="up" aria-labelledby="up-h">
-    <div class="top"><h2 id="up-h">Angular upgrades on live products</h2><div class="tabs" id="tabs"></div></div>
+    <div class="top"><div><h2 id="up-h">Angular upgrades on production apps</h2><a class="more" href="angular-upgrades.html">How I did it</a></div><div class="tabs" id="tabs"></div></div>
     <div class="odo"><div class="digits" id="digits" aria-hidden="true"></div><dl><dt id="up-n"></dt><dd id="up-d"></dd></dl></div>
     <div class="scrub" id="scrub"><input type="range" id="ver" aria-label="Angular version"></div>
   </section>
@@ -234,7 +242,8 @@ dialog .x svg{width:16px}
 
   <section class="t s44" id="pay">
     <img src="coins.webp" width="1800" height="1200" alt="" loading="lazy">
-    <div><h2>Try to pay this merchant twice</h2><button class="more" data-open="d-pay">How the real one works</button></div>
+    <canvas id="coin" width="1350" height="900" aria-hidden="true"></canvas>
+    <div><h2>Try to pay this merchant twice</h2><a class="more" href="payouts.html">How the real one works</a></div>
     <div class="till" id="till">
       <output id="say" aria-live="polite"></output>
       <div class="row"><button class="btn" id="go">Pay ₹4,200</button><button class="btn" id="rec" hidden>Reconcile</button></div>
@@ -288,11 +297,6 @@ dialog .x svg{width:16px}
 </main>
 </div>
 
-<dialog id="d-pay" aria-labelledby="dp"><button class="x" aria-label="Close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button><h2 id="dp">Payouts that can’t pay twice</h2>
-  <p>Merchants on Yelo used to be paid by manual bank transfer. I replaced that with automated Cashfree payouts, from the design spec through to production.</p>
-  <p>The ledger row is written before the provider is called, so a crash can never leave money sent with no record of it. The code checks for an existing transfer, and a unique index in the database catches anything that slips past.</p>
-  <p>A transfer that is pending or paid blocks the next one. Only a failed transfer can be retried. If the provider never answers, the row stays pending until reconciliation settles it.</p>
-</dialog>
 <dialog id="d-onb" aria-labelledby="do"><button class="x" aria-label="Close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button><h2 id="do">Partner onboarding, start to finish</h2>
   <p>The backend that takes a franchise partner from first login to a signed agreement: KYC, Razorpay instalments, e-signing, refunds and what happens when a partner lapses. The sales team has its own console with Google sign-in.</p>
   <p>Sometimes a payment is captured but neither the app nor the webhook reports it. I added a recovery path: the record repairs itself the next time the partner opens the app, and an admin sweep catches the rest.</p>
@@ -309,7 +313,7 @@ const apps = [
   ['Hippo', [4,5,6,7,10,11,12,14,16], 'Eleven days', 'Twelve majors on a live support console. Builds got 30–40% faster.'],
   ['Dashboard', [7,16,17], '956 files', 'In two stages. Pages load 30–50% faster, and 644 merge requests have landed on it since.'],
   ['Storefront', [16,17], 'One major', 'Shipped with the UI rebuild. Load times fell 30–40%, helped by a CDN and AVIF move.'],
-  ['Checkout', [8,21], 'One day', 'Thirteen majors across 566 files, on the page where customers pay.'],
+  ['Checkout', [8,21], 'One day', 'Thirteen majors across 566 files, on the app where customers pay.'],
 ];
 $('digits').innerHTML = '<span><i></i></span><span><i></i></span>'.replaceAll('<i></i>', `<i>${[...'0123456789'].map(n => `<b>${n}</b>`).join('')}</i>`);
 const [tens, ones] = $('digits').children;
@@ -377,6 +381,32 @@ $('bench').oninput = ({ target: t }) => {
 $('bench').onsubmit = e => e.preventDefault();
 shop();
 
+/* The coin: 24 rendered frames. 0 is out of view, 15 is resting in the slot, 23 is swallowed. */
+const film = [], reel = $('coin').getContext('2d');
+let at = 15, play3 = 0, loading;
+const load = () => loading ||= Promise.all(Array.from({ length: 24 }, (_, i) => {
+  const im = film[i] = new Image(); im.src = `coin/${String(i).padStart(2, '0')}.webp`; return im.decode();
+}));
+const coin = async (...legs) => {           /* each leg: [to frame, ms, easing power; negative eases out] */
+  if (calm) return;
+  const me = ++play3;
+  try { await load(); } catch { return; }
+  for (const [to, ms, p] of legs) {
+    const from = at, t0 = performance.now();
+    for (let k = 0; k < 1;) {
+      const now = await new Promise(requestAnimationFrame);
+      if (me !== play3) return;
+      k = Math.min(1, Math.max(0, (now - t0) / ms));
+      at = from + (to - from) * (p > 0 ? k ** p : 1 - (1 - k) ** -p);
+      reel.drawImage(film[Math.round(at)], 0, 0);
+    }
+  }
+};
+const drop = () => coin([23, 420, 2]), giveBack = () => coin([15, 520, -3]);
+const bounce = () => { at = 0; coin([12, 300, 2], [7, 190, -2], [12, 190, 2], [0, 380, -2]); };
+const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { near.disconnect(); if (!calm) load().catch(() => {}); } }, { rootMargin: '300px' });
+near.observe($('pay'));
+
 /* Payouts: pending and paid both block the next transfer; only failed may retry */
 let state, sent, tries, timer;
 const say = (a, b) => {
@@ -384,15 +414,16 @@ const say = (a, b) => {
   $('rec').hidden = !(state === 'pending' && !timer);
 };
 const tally = () => `Pressed ${tries}×, sent ${sent}×`;
-const block = why => { say(why, tally()); $('till').classList.remove('nudge'); void $('till').offsetWidth; $('till').classList.add('nudge'); };
-const settle = ok => { timer = 0; state = ok ? 'paid' : 'failed'; say(ok ? 'Paid. The merchant has ₹4,200.' : 'Bank said no. You can retry this one.', tally()); };
-const start = () => { clearTimeout(timer); timer = 0; state = ''; sent = tries = 0; say('₹4,200 is due', 'Press it as often as you like'); };
+const block = why => { say(why, tally()); $('till').classList.remove('nudge'); void $('till').offsetWidth; $('till').classList.add('nudge'); bounce(); };
+const settle = ok => { timer = 0; state = ok ? 'paid' : 'failed'; if (!ok) giveBack(); say(ok ? 'Paid. The merchant has ₹4,200.' : 'Bank said no. You can retry this one.', tally()); };
+const start = () => { clearTimeout(timer); timer = 0; if (state === 'pending' || state === 'paid') { at = 0; coin([15, 420, 2]); }
+  state = ''; sent = tries = 0; say('₹4,200 is due', 'Press it as often as you like'); };
 $('go').onclick = () => {
   tries++;
   if (state === 'pending') return block('Blocked. One is already on its way.');
   if (state === 'paid') return block('Blocked. They’ve already been paid.');
   const bank = document.querySelector('[name=bank]:checked').value;
-  state = 'pending'; sent++;
+  state = 'pending'; sent++; drop();
   if (bank !== 'quiet') timer = setTimeout(() => settle(bank === 'ok'), 1400);
   say(bank === 'quiet' ? 'Sent, but the bank hasn’t answered.' : 'Sending…', tally());
 };
@@ -408,12 +439,12 @@ $('lines').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${[7,19,
 
 /* 1,054 dots that make way for the pointer */
 const cv = $('dots'), cx = cv.getContext('2d');
-let pts = [], W, H, mx = -999, my = -999, live = 0;
+let fresh = !calm && 'IntersectionObserver' in window, pts = [], W, H, mx = -999, my = -999, live = 0;
 const lay = () => {
   const q = Math.min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect();
   W = b.width; H = b.height; cv.width = W * q; cv.height = H * q; cx.setTransform(q, 0, 0, q, 0, 0);
   const x0 = 24, w = W - 48, h = H * (W < 420 ? .46 : .54), cols = Math.ceil(Math.sqrt(1054 * w / h)), g = w / (cols - 1);
-  pts = Array.from({ length: 1054 }, (_, i) => { const x = x0 + (i % cols) * g, y = 28 + Math.floor(i / cols) * g; return { x, y, hx: x, hy: y, r: g * .22 }; });
+  pts = Array.from({ length: 1054 }, (_, i) => { const x = x0 + (i % cols) * g, y = 28 + Math.floor(i / cols) * g; return { x: fresh ? Math.random() * W : x, y: fresh ? Math.random() * H : y, hx: x, hy: y, r: g * .22 }; });
   paint();
 };
 const paint = () => {
@@ -429,7 +460,7 @@ const tick = () => {
   for (const p of pts) {
     const dx = p.hx - mx, dy = p.hy - my, d = Math.hypot(dx, dy) || 1, f = d < 74 ? (74 - d) * .62 : 0;
     const tx = p.hx + dx / d * f, ty = p.hy + dy / d * f;
-    p.x += (tx - p.x) * .16; p.y += (ty - p.y) * .16;
+    p.x += (tx - p.x) * .13; p.y += (ty - p.y) * .13;
     if (Math.abs(tx - p.x) + Math.abs(ty - p.y) > .05) moving = true;
   }
   paint();
@@ -439,6 +470,8 @@ const wake = () => { if (!live && !calm) live = requestAnimationFrame(tick); };
 $('mr').onpointermove = e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; wake(); };
 $('mr').onpointerleave = () => { mx = my = -999; wake(); };
 const ro = new ResizeObserver(lay); ro.observe(cv);
+const meet = new IntersectionObserver(e => { if (e[0].isIntersecting) { fresh = false; meet.disconnect(); wake(); } }, { threshold: .35 });
+if (fresh) meet.observe(cv);
 
 /* Details and email */
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
