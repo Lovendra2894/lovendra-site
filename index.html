@@ -249,9 +249,9 @@ dialog .x svg{width:16px}
   </section>
 
   <section class="t s22" id="onb">
-    <h2>I wrote 91% of these 12,800 lines</h2>
+    <h2>I wrote 90% of these 17,700 lines</h2>
     <div class="lines" id="lines" aria-hidden="true"></div>
-    <div><p>Partner onboarding, 65 endpoints.</p><button class="more" data-open="d-onb">What it does</button></div>
+    <div><p>Partner onboarding, 77 endpoints.</p><button class="more" data-open="d-onb">What it does</button></div>
   </section>
 
   <section class="t s33" id="mr">
@@ -262,7 +262,7 @@ dialog .x svg{width:16px}
 
   <section class="t s33" id="team">
     <ul><li>Yelo</li><li>AppVirality</li><li>GrowthScore</li><li>Benny</li><li>Insights Analytics</li></ul>
-    <p><b>The five products I lead.</b> I run the scrums and 45-day reviews, join client escalations, and got the backend team writing design specs before code: 20 so far.</p>
+    <p><b>The five products I lead.</b> I run the scrums and 45-day reviews, join client escalations, and got the backend team writing design specs before code.</p>
   </section>
 
   </div>
@@ -307,7 +307,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Upgrades: an odometer driven by a range input */
 const apps = [
   ['Hippo', [4,5,6,7,10,11,12,14,16], 'Eleven days', 'Twelve majors on a live support console. Builds got 30–40% faster.'],
-  ['Dashboard', [7,16,17], '956 files', 'In two stages. Pages load 30–50% faster, and 618 merge requests have landed on it since.'],
+  ['Dashboard', [7,16,17], '956 files', 'In two stages. Pages load 30–50% faster, and 644 merge requests have landed on it since.'],
   ['Storefront', [16,17], 'One major', 'Shipped with the UI rebuild. Load times fell 30–40%, helped by a CDN and AVIF move.'],
   ['Checkout', [8,21], 'One day', 'Thirteen majors across 566 files, on the page where customers pay.'],
 ];
@@ -403,8 +403,8 @@ start();
 /* Login */
 $('code').onclick = () => $('code').setAttribute('aria-pressed', $('code').getAttribute('aria-pressed') !== 'true');
 
-/* 100 lines, 91 of them mine */
-$('lines').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${[7,19,28,41,53,60,72,85,94].includes(i) ? 'o' : ''}" style="width:${36 + (i * 37 + i * i * 11) % 64}%"></i>`).join('');
+/* 100 lines, 90 of them mine */
+$('lines').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${[7,19,28,41,48,53,60,72,85,94].includes(i) ? 'o' : ''}" style="width:${36 + (i * 37 + i * i * 11) % 64}%"></i>`).join('');
 
 /* 1,054 dots that make way for the pointer */
 const cv = $('dots'), cx = cv.getContext('2d');
