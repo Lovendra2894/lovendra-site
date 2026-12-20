@@ -2,7 +2,10 @@
 
 Personal site. Static HTML, no build step, no dependencies.
 
-- `index.html` — the whole site (styles inline, fonts from Google Fonts)
+- `index.html` — the whole site (styles and scripts inline, fonts from Google Fonts)
+- `portrait.webp` — portrait photo
+- `pear.webp`, `oranges.webp`, `plums.webp`, `coins.webp` — 3D renders made for this site
+- `og.jpg` — link preview image
 - `Lovendra_Gupta_Resume.pdf` — linked from the footer
 
 ## Deploy

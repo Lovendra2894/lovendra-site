@@ -1,364 +1,454 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Lovendra Gupta — Senior Software Engineer and technical lead. I build payment systems that cannot pay twice, and I move large Angular codebases.">
-<meta property="og:title" content="Lovendra Gupta">
-<meta property="og:description" content="Senior Software Engineer and technical lead. Payments, platform, and large framework migrations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovendra Gupta</title>
+<meta name="description" content="Lovendra Gupta, Senior Software Engineer and technical lead. Frontend lead on two SaaS products, five major Angular migrations, and the payment systems behind them.">
+<meta property="og:title" content="Lovendra Gupta, frontend and technical lead">
+<meta property="og:description" content="Angular migrations, a storefront that takes any brand, and payouts that can’t pay twice.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://lovendra-site.vercel.app/">
+<meta property="og:image" content="https://lovendra-site.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9eae9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d42f23'/%3E%3Cpath d='M10 7h5v13h8v5H10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
-  html, body { margin: 0; }
-  img { max-width: 100%; }
-</style>
-<title>Lovendra Gupta</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: single measure of serif prose with a monospace ledger rail to its left, the way a git log or a transfer ledger reads. */
-:root {
-  --paper: #fbfaf7;
-  --ink: #15181d;
-  --ink-soft: #4d545e;
-  --rule: #ddd9d0;
-  --rail: #8a8575;
-  --accent: #9a5b0c;
-  --ok: #2f6b45;
-  --fail: #9c3024;
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #12141a;
-    --ink: #e8e6e0;
-    --ink-soft: #a0a4ad;
-    --rule: #2b2f38;
-    --rail: #7d8694;
-    --accent: #d99a4e;
-    --ok: #6cbf8e;
-    --fail: #e07a6c;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #12141a;
-  --ink: #e8e6e0;
-  --ink-soft: #a0a4ad;
-  --rule: #2b2f38;
-  --rail: #7d8694;
-  --accent: #d99a4e;
-  --ok: #6cbf8e;
-  --fail: #e07a6c;
-  color-scheme: dark;
-}
+:root{color-scheme:light;--ground:#e9eae9;--ink:#151614;--soft:#5b5f5b;--white:#fff;--red:#d42f23;--blue:#bcd5e6;--yellow:#f3c63f;--gap:10px;--r:22px;--pad:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,2.9vw,46px)}
+h2{font-size:27px}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.8,.3,1),background .18s}
+.btn:active{transform:scale(.96)}
+.btn:hover{background:#353734}
+.btn.quiet{background:#fff;color:var(--ink)}.btn.quiet:hover{background:#f6f6f4}
+.btn[hidden]{display:none}
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  margin: 0;
-}
-.wrap {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 3.5rem 5rem;
-}
-.row {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: start;
-}
-@media (max-width: 760px) {
-  .row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-}
+/* frame: identity stays put, the work scrolls past it */
+.page{display:grid;grid-template-columns:clamp(320px,27vw,430px) minmax(0,1fr)}
+aside{position:sticky;top:0;height:100svh;min-height:560px;padding:30px 28px 28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+aside .who{font-weight:500;font-size:17px;line-height:1.35}
+aside .who span{display:block;color:var(--soft);font-weight:400}
+aside .mid p{margin:18px 0 26px;font-size:18px;line-height:1.48;color:var(--soft);max-width:23em}
+aside .mid b{font-weight:500;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+aside nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+aside nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid #b9bcb8}
+aside nav a:hover{border-color:var(--ink)}
 
-/* ---- rail ---- */
-.rail {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  line-height: 1.75;
-  color: var(--rail);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  padding-top: 0.5rem;
-}
-.rail div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 760px) {
-  .rail {
-    display: flex; flex-wrap: wrap; gap: 0 1.1rem;
-    padding-top: 0; margin-bottom: 0.35rem;
-  }
-}
+main{display:grid;gap:var(--gap);align-content:start;padding:var(--gap) var(--gap) var(--gap) 0}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(140px,11.4vw,200px);gap:var(--gap)}
+.wall.free{grid-auto-rows:auto}
+.t{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;padding:var(--pad);display:flex;flex-direction:column}
+.t p{max-width:46ch}
+.s43{grid-column:span 4;grid-row:span 3}.s23{grid-column:span 2;grid-row:span 3}.s64{grid-column:span 6;grid-row:span 4}.s44{grid-column:span 4;grid-row:span 4}.s22{grid-column:span 2;grid-row:span 2}.s33{grid-column:span 3;grid-row:span 3}.s62{grid-column:span 6;grid-row:span 2}
+.more{align-self:flex-start;background:none;border:0;padding:6px 0;min-height:36px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.more:hover{text-decoration-thickness:2px}
 
-/* ---- masthead ---- */
-.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 2.25rem; margin-bottom: 3rem; }
-h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 9vw, 4.6rem);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
-  margin: 0 0 1.1rem;
-  text-wrap: balance;
-}
-.standfirst {
-  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
-  line-height: 1.5;
-  color: var(--ink);
-  margin: 0 0 1.6rem;
-  max-width: 34em;
-  text-wrap: pretty;
-}
-.standfirst b { font-weight: 600; }
-.meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.4rem;
-  line-height: 1.5;
-}
-.meta a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.meta a:hover { color: var(--ink); }
+/* upgrades */
+#up{background:var(--red);color:#fff;container-type:size;padding:var(--pad)}
+#up :focus-visible{outline-color:#fff}
+#up .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.tabs{display:flex;flex:none;gap:0;justify-content:flex-end}
+.tabs button{border:0;background:none;border-radius:18px;min-height:36px;padding:0 11px;color:#fff;font-size:15px}
+.tabs button:hover{background:#ffffff24}.tabs button[aria-pressed=true]{background:#fff;color:var(--red);font-weight:500}
+.odo{flex:1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:0}
+.digits{display:flex;font-size:min(74cqh,51cqw);font-weight:500;letter-spacing:-.06em;line-height:.8;height:.84em;margin-left:-.04em;font-variant-numeric:tabular-nums}
+.digits>span{display:block;overflow:hidden;height:.84em;padding-right:.05em;margin-right:-.05em;transition:opacity .4s}
+.digits i{display:block;font-style:normal;transition:transform .7s cubic-bezier(.22,.9,.25,1)}
+.digits i b{display:block;height:.84em;line-height:.84em;font-weight:500}
+.drag .digits i{transition-duration:.22s}
+.odo dl{width:min(31cqw,220px);flex:none;align-self:flex-end;margin-bottom:14px}
+.odo dt{font-size:30px;letter-spacing:-.03em;line-height:1.1}.odo dd{font-size:15px;line-height:1.4;margin:4px 0 0}
+.scrub{position:relative;height:44px}
+.scrub input{position:absolute;inset:0;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:grab;z-index:1}
+.scrub input:active{cursor:grabbing}
+.scrub input::-webkit-slider-runnable-track{height:44px}
+.scrub input::-webkit-slider-thumb{appearance:none;width:52px;height:32px;margin-top:6px;border-radius:16px;background:linear-gradient(90deg,#0000 18px,#d42f2399 18px 20px,#0000 20px 25px,#d42f2399 25px 27px,#0000 27px 32px,#d42f2399 32px 34px,#0000 34px) 0 50%/100% 12px no-repeat #fff;border:0}
+.scrub input::-moz-range-thumb{width:52px;height:32px;border-radius:16px;background:#fff;border:0}
+.scrub i{position:absolute;top:13px;width:2px;height:18px;margin-left:-1px;background:#ffffff80;border-radius:1px}
+.scrub i.on{background:#fff}
 
-/* ---- sections ---- */
-section { margin-bottom: 3.25rem; }
-h2 {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin: 0 0 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.32rem;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
-  margin: 0 0 0.6rem;
-  text-wrap: balance;
-}
-p { margin: 0 0 0.85rem; max-width: 40em; text-wrap: pretty; }
-p:last-child { margin-bottom: 0; }
-.lede { font-size: 1.1rem; }
-em { font-style: italic; }
-strong { font-weight: 600; }
+/* portrait */
+#me{padding:0;background:#6b665f}
+#me img{width:100%;height:100%;object-fit:cover;object-position:46% 30%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#me:hover img{transform:scale(1.03)}
 
-.entry { padding-bottom: 2.25rem; margin-bottom: 2.25rem; border-bottom: 1px solid var(--rule); }
-.entry:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+/* storefront, styled by three tokens */
+#shop{--c:#1f5c43;--sr:18px;background:color-mix(in oklab,var(--c) 15%,#fff);padding:0;transition:background .35s}
+#shop .ui{flex:1;min-height:0;display:flex;flex-direction:column;padding:22px 26px 18px}
+#shop .ui[dir=rtl]{font-family:"IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif}
+#shop .ui[dir=rtl] *{letter-spacing:0}
+#shop header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#shop header b{font-weight:600;font-size:18px;color:var(--c);transition:color .35s}
+#shop h3{font-size:clamp(30px,3.4vw,54px);line-height:1.06;margin:12px 0 16px;color:var(--c);transition:color .35s}
+#shop .bag{border:0;border-radius:calc(var(--sr) + 4px);min-height:44px;padding:0 18px;background:var(--c);color:#fff;font-weight:500;transition:background .35s,border-radius .25s}
+#shop .items{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item{display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:var(--sr);padding:8px;transition:border-radius .25s}
+.item .pic{flex:1;min-height:0;border-radius:max(0px,calc(var(--sr) - 8px));overflow:hidden;background:color-mix(in oklab,var(--c) 9%,#fff);transition:background .35s,border-radius .25s}
+.item img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.item:hover img{transform:scale(1.05)}
+.item .buy{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px 2px 8px}
+.item .buy b{display:block;font-weight:500;line-height:1.3}.item .buy span{color:var(--soft);font-size:15px}
+.item button{flex:none;white-space:nowrap;min-width:44px;height:44px;padding:0 clamp(9px,1vw,14px);border:0;border-radius:max(0px,calc(var(--sr) - 4px));background:color-mix(in oklab,var(--c) 14%,#fff);color:var(--c);font-weight:600;transition:.25s}
+.item button:hover{background:var(--c);color:#fff}
+.item button:active{transform:scale(.94)}
+.bench{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;background:var(--ink);color:#fff;padding:14px 26px}
+.bench :focus-visible{outline-color:#fff}
+.bench p{flex:1 1 270px;font-size:16px;line-height:1.4;max-width:44ch}
+.bench fieldset{border:0;padding:0;margin:0;display:flex;align-items:center;gap:10px}
+.sw{appearance:none;width:30px;height:30px;margin:0;border-radius:50%;background:var(--s);border:2px solid var(--ink);box-shadow:0 0 0 1px #ffffff5c;cursor:pointer;position:relative}
+.sw::after{content:"";position:absolute;inset:-9px -5px}
+.sw:checked{box-shadow:0 0 0 2px #fff}
+.bench input[type=range]{width:100px;height:44px;margin:0;accent-color:#fff;cursor:pointer}
+.seg{display:flex;background:#333532;border-radius:20px;padding:3px}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;transition:background .2s}
+.seg input:checked+span{background:#fff;color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 
-.figures {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 2.1rem;
-  margin-top: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.figures b {
-  display: block;
-  font-size: 1.22rem;
-  font-weight: 500;
-  color: var(--ink);
-  text-transform: none;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
+/* payouts */
+#pay{background:#2D7A58;color:#fff;justify-content:space-between}
+#pay>img{position:absolute;left:0;top:7%;width:100%;height:93%;object-fit:cover;object-position:37% 50%;mask-image:linear-gradient(#0000,#000 70px)}
+#pay>*:not(img){position:relative}
+#pay h2{font-size:clamp(30px,2.9vw,42px);max-width:11em}
+.till{background:#fff;color:var(--ink);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
+.till output{display:block;font-weight:500;line-height:1.35}
+.till output small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.till .seg{background:#ecedeb}.till .seg input:checked+span{background:#fff;box-shadow:0 1px 3px #0003}.till .seg input:focus-visible+span{outline-color:var(--ink)}
+.nudge{animation:nudge .34s}
+@keyframes nudge{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 
-/* ---- ledger states ---- */
-.ledger {
-  border: 1px solid var(--rule);
-  padding: 1.15rem 1.25rem;
-  margin-top: 1.4rem;
-  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
-}
-.ledger-cap {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 0.9rem;
-}
-.states { display: grid; gap: 0.7rem; }
-.state { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.9rem; align-items: baseline; }
-@media (max-width: 560px) { .state { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
-.tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  padding: 0.12rem 0.45rem;
-  border: 1px solid currentColor;
-  justify-self: start;
-}
-.tag.p { color: var(--accent); }
-.tag.s { color: var(--ok); }
-.tag.f { color: var(--fail); }
-.state span { font-size: 0.96rem; line-height: 1.45; color: var(--ink-soft); }
+/* login */
+#otp{background:var(--blue);justify-content:space-between}
+#otp button{position:relative;border:0;background:none;padding:0;height:56px;display:flex;gap:6px;width:100%}
+#otp button i{flex:1;font-style:normal;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:20px;font-weight:500;transition:.5s cubic-bezier(.3,.9,.3,1)}
+#otp button span{position:absolute;inset:0;border-radius:28px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:500;opacity:0;transform:scaleX(.4);transition:.45s cubic-bezier(.3,.9,.3,1) .08s}
+#otp button[aria-pressed=true] i{opacity:0;transform:scale(.6)}
+#otp button[aria-pressed=true] span{opacity:1;transform:none}
 
-/* ---- stack ---- */
-.stack { display: grid; gap: 1.1rem; }
-.stack-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; }
-@media (max-width: 560px) { .stack-row { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }
-.stack-key {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
+/* onboarding */
+#onb{background:var(--yellow);justify-content:space-between}
+.lines{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(20,3px);grid-auto-flow:column;gap:2px 8px;align-content:center}
+.lines i{height:3px;border-radius:2px;background:var(--ink)}.lines i.o{background:#15161438}
+
+/* reviews */
+#mr{background:var(--ink);color:#fff;justify-content:space-between}
+#mr canvas{position:absolute;inset:0;width:100%;height:100%}
+#mr div{position:relative;pointer-events:none}
+#mr h2{font-size:clamp(64px,7.2vw,118px);letter-spacing:-.055em;line-height:.85;margin-bottom:14px}
+
+/* team */
+#team{justify-content:space-between}
+#team ul{list-style:none;font-size:clamp(28px,2.9vw,46px);line-height:1.12;letter-spacing:-.035em;font-weight:500}
+#team p{color:var(--soft)}#team p b{color:var(--ink);font-weight:500}
+
+/* records */
+.rec{grid-row:auto;grid-column:span 3}
+.rec dl{margin-top:22px}
+.rec dl>div{display:grid;grid-template-columns:minmax(96px,28%) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #e1e3e0}
+.rec dt{color:var(--soft)}.rec dd span{display:block;color:var(--soft)}
+#bye{grid-column:span 6;min-height:190px;background:var(--red);color:#fff;justify-content:space-between;flex-direction:row;align-items:flex-end;flex-wrap:wrap;gap:28px;padding:30px}
+#bye h2{font-size:clamp(26px,3.9vw,62px);overflow-wrap:anywhere;letter-spacing:-.045em}
+#bye p{margin-bottom:10px;font-size:18px}
+#bye :focus-visible{outline-color:#fff}
+
+dialog{border:0;border-radius:var(--r);padding:32px;width:min(620px,calc(100vw - 32px));max-height:min(80svh,720px);overflow:auto;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#151614a6}
+dialog h2{font-size:32px;margin:0 52px 18px 0}
+dialog p{font-size:17px;line-height:1.55;margin-bottom:14px}
+dialog .x{position:sticky;float:right;top:0;width:44px;height:44px;border:0;border-radius:50%;background:var(--ground);display:grid;place-items:center}
+dialog .x svg{width:16px}
+
+@media(min-width:1200px) and (max-width:1380px){h2{font-size:23px}#up .top{gap:12px}.bench{gap:12px 18px}.bench p{flex-basis:190px;font-size:15px}.lines{grid-template-rows:repeat(20,2px)}.lines i{height:2px}}
+@media(max-width:1199px){
+ .page{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;height:auto;min-height:0;gap:56px;padding:28px max(24px,4vw) 36px}
+ h1{font-size:clamp(36px,6.4vw,56px);max-width:13em}
+ main{padding:var(--gap)}.wall{grid-auto-rows:auto}
+ .s43,.s23{height:clamp(400px,58vw,560px)}
+ .s64,.s44{grid-column:span 6}.s64{height:clamp(560px,74vw,780px)}.s44{height:clamp(540px,66vw,700px)}
+ .s22{grid-column:span 3;min-height:300px}.s33{min-height:420px}
 }
-.stack-val { font-size: 0.99rem; color: var(--ink-soft); }
-
-/* ---- timeline ---- */
-.tl { display: grid; gap: 0.1rem; }
-.tl-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.tl-row:last-child { border-bottom: 0; }
-@media (max-width: 560px) { .tl-row { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
-.tl-when { font-family: var(--font-mono); font-size: 0.73rem; color: var(--ink-soft); letter-spacing: 0.03em; }
-.tl-what { font-size: 1rem; }
-.tl-what b { font-family: var(--font-display); font-weight: 600; }
-
-footer { border-top: 2px solid var(--ink); padding-top: 1.5rem; margin-top: 1rem; }
-footer p { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-soft); max-width: none; }
-footer a { color: var(--accent); }
-a:focus-visible, .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media(max-width:700px){
+ :root{--gap:8px;--pad:20px}
+ .s43,.s23,.s22,.s33,.rec,#bye,.s44,.s64{grid-column:span 6}
+ #me{order:-1;height:112vw}
+ #up{height:500px}#up .top{flex-direction:column;gap:12px}.tabs{justify-content:flex-start;margin-left:-11px}
+ .odo{align-items:center}.digits{font-size:min(46cqh,48cqw)}.odo dl{width:34cqw}.odo dt{font-size:22px}
+ #shop{height:auto}#shop .ui{padding:18px}
+ #shop .items{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .item:first-child{grid-column:span 2}.item .pic{aspect-ratio:1;flex:none}.item:first-child .pic{aspect-ratio:1.5}
+ .bench{padding:20px}.bench p{flex-basis:100%}.bench input[type=range]{width:150px}
+ #pay{height:680px}#pay>img{top:60px;height:calc(100% - 100px);object-position:46% 50%;mask-image:linear-gradient(#0000,#000 80px,#000 80%,#0000)}.till{grid-template-columns:minmax(0,1fr)}
+ .s22{min-height:280px}.s33{min-height:400px}
+ #bye h2{font-size:5.9vw}#team ul{font-size:38px}#mr h2{font-size:84px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="page">
+<aside>
+  <div class="who">Lovendra Gupta<span>Open to relocation</span></div>
+  <div class="mid">
+    <h1>I lead frontend, and build the hard parts myself</h1>
+    <p>Senior Software Engineer and technical lead at Jungleworks. I look after <b>five products</b> with <b>19+ engineers</b>, and still write production code every week.</p>
+    <div class="row"><a class="btn" href="mailto:lovendragupta2894@gmail.com">Email me</a><a class="btn quiet" href="Lovendra_Gupta_Resume.pdf">Résumé</a></div>
+  </div>
+  <nav aria-label="Links"><a href="https://linkedin.com/in/lovendra-gupta-63b03a16b">LinkedIn</a><a href="https://github.com/Lovendra2894">GitHub</a><a href="#path">Career</a></nav>
+</aside>
 
-<div class="wrap">
+<main>
+  <div class="wall">
+  <section class="t s43" id="up" aria-labelledby="up-h">
+    <div class="top"><h2 id="up-h">Angular upgrades on live products</h2><div class="tabs" id="tabs"></div></div>
+    <div class="odo"><div class="digits" id="digits" aria-hidden="true"></div><dl><dt id="up-n"></dt><dd id="up-d"></dd></dl></div>
+    <div class="scrub" id="scrub"><input type="range" id="ver" aria-label="Angular version"></div>
+  </section>
 
-  <header class="masthead">
-    <h1>Lovendra Gupta</h1>
-    <p class="standfirst">Senior Software Engineer and technical lead at Jungleworks. I build <b>payment systems that cannot pay twice</b>, and I move large Angular codebases that everyone else has given up on.</p>
-    <div class="meta">
-      <span>Open to relocation</span>
-      <span>lovendragupta2894@gmail.com</span>
-      <a href="https://linkedin.com/in/lovendra-gupta-63b03a16b">linkedin.com/in/lovendra-gupta</a>
-    </div>
-  </header>
+  <div class="t s23" id="me"><img src="portrait.webp" width="860" height="1000" alt="Lovendra Gupta smiling at a café table, chin resting on one hand"></div>
 
-  <section class="row">
-    <div class="rail"><div>Now</div></div>
-    <div>
-      <p class="lede">I lead 19+ engineers across five products at Jungleworks, a multi-tenant SaaS platform for online ordering and delivery. I joined as an intern in January 2022 and became a technical lead three years later. I still write production code every week.</p>
-      <p>My first two years were frontend: I led it for two products and carried both through major framework migrations. Since 2025 my work has been mostly backend and platform &mdash; partner onboarding, merchant payouts and payment reconciliation.</p>
+  <section class="t s64" id="shop" aria-label="Storefront demo">
+    <div class="ui" id="ui"></div>
+    <form class="bench" id="bench">
+      <p>I rebuilt Yelo’s storefront on design tokens and led its Arabic support. Restyle this sample shop.</p>
+      <fieldset id="sw" aria-label="Brand colour"></fieldset>
+      <fieldset><label for="rad">Corners</label><input type="range" id="rad" min="0" max="30" value="18"></fieldset>
+      <fieldset aria-label="Language"><div class="seg"><label><input type="radio" name="lang" id="l-en" value="en" checked><span>English</span></label><label><input type="radio" name="lang" id="l-ar" value="ar"><span lang="ar">العربية</span></label></div></fieldset>
+    </form>
+  </section>
+
+  <section class="t s44" id="pay">
+    <img src="coins.webp" width="1800" height="1200" alt="" loading="lazy">
+    <div><h2>Try to pay this merchant twice</h2><button class="more" data-open="d-pay">How the real one works</button></div>
+    <div class="till" id="till">
+      <output id="say" aria-live="polite"></output>
+      <div class="row"><button class="btn" id="go">Pay ₹4,200</button><button class="btn" id="rec" hidden>Reconcile</button></div>
+      <div class="seg" role="radiogroup" aria-label="What the bank does" style="justify-self:start"><label><input type="radio" name="bank" id="b-ok" value="ok" checked><span>Bank pays</span></label><label><input type="radio" name="bank" id="b-no" value="no"><span>Rejects</span></label><label><input type="radio" name="bank" id="b-q" value="quiet"><span>No reply</span></label></div>
+      <button class="more" id="again" style="justify-self:end;align-self:center">Start over</button>
     </div>
   </section>
 
-  <section class="row">
-    <div class="rail"><div>Selected work</div></div>
-    <div>
-
-      <article class="entry">
-        <h3>Automated merchant payouts on Cashfree</h3>
-        <p>Merchants were paid their settlement amounts by manual bank transfer every cycle. I replaced that with an automated payout system, carried from a written design spec through to production: ledger schema, signed-webhook handling, reconciliation for transfers that go quiet, and an admin surface.</p>
-        <p>The hard part of moving money is not moving it. It is guaranteeing you never move it twice. The ledger row is written <em>before</em> the provider is called, so a crash can never leave money transferred with no record of it. Two layers of idempotency sit on top &mdash; application logic, and a generated-column unique index as the database-level backstop for the check-then-insert race.</p>
-        <div class="ledger">
-          <div class="ledger-cap">Transfer states &mdash; and which one is allowed to retry</div>
-          <div class="states">
-            <div class="state"><span class="tag p">PENDING</span><span>In flight. Blocks a second attempt, because the provider may still be processing it.</span></div>
-            <div class="state"><span class="tag s">SUCCESS</span><span>Already paid. Blocks permanently. Only a reversal may reopen it.</span></div>
-            <div class="state"><span class="tag f">FAILED</span><span>The one retryable state. Its unique key is NULL, so the index exempts it and a genuine retry stays possible.</span></div>
-          </div>
-        </div>
-        <p style="margin-top:1.1rem">Where the provider might have accepted a transfer despite returning an error, the row deliberately stays PENDING rather than being marked failed. A reconciliation sweep resolves it later. That is the uncomfortable choice &mdash; a row can sit unresolved, which looks worse operationally &mdash; but it cannot lose money.</p>
-      </article>
-
-      <article class="entry">
-        <h3>Partner onboarding platform</h3>
-        <p>A complete backend for onboarding franchise partners: OTP authentication, city selection with availability and waitlist rules, document upload and KYC review, installment plans, payments, e-signed agreements, a lock-in period with an exit and refund path, and an admin review surface. Plus a separate sales console with its own Google-verified authentication.</p>
-        <p>It replaced a manual, offline process. I wrote 91% of it, along with every one of its sequenced migrations and the first automated test suites that part of the backend had.</p>
-        <div class="figures">
-          <div><b>65</b>endpoints</div>
-          <div><b>91%</b>of 12,800 lines</div>
-          <div><b>13</b>test suites</div>
-          <div><b>18</b>migrations</div>
-        </div>
-      </article>
-
-      <article class="entry">
-        <h3>Payments that recover themselves</h3>
-        <p>A payment can be captured by the provider while the system that asked for it never hears back. There are usually two ways to learn a payment succeeded, both external: the app returning from the payment sheet, and the provider's webhook. When both miss, the record needs something else to revisit it.</p>
-        <p>I added a third path, in two forms. The status endpoint now self-heals on the partner's next app open, and a bounded admin sweep recovers records for partners who never come back. The safety comes from reuse rather than relaxation: the recovery path runs the <em>same</em> capture verification and the same atomic status flip that the webhook and confirmation callbacks already race through, so a concurrent callback still cannot advance a purchase twice.</p>
-      </article>
-
-      <article class="entry">
-        <h3>Angular 7 to 17, on a live merchant dashboard</h3>
-        <p>The dashboard every merchant works in was pinned to Angular 7, released in 2018. I took it to 16, then to 17, as two staged upgrades across 956 files.</p>
-        <p>The proof it worked is not a commit. It is a branch: the upgrade branch is still the team's integration trunk two and a half years later, with 618 merge requests landed into it. Most migrations fail at exactly that point &mdash; the merge into mainline, and the maintenance after.</p>
-        <div class="figures">
-          <div><b>956</b>files changed</div>
-          <div><b>618</b>MRs since</div>
-          <div><b>30&ndash;50%</b>faster page loads</div>
-        </div>
-      </article>
-
-      <article class="entry">
-        <h3>Eleven days, twelve Angular majors</h3>
-        <p>A support console stuck on Angular 4. I moved it version by version through 5, 6 and 7 &mdash; where the breaking changes are structural &mdash; then on through 10, 11, 12 and 14 to 16, finishing eleven days after I started. The final step removed far more code than it added, which is what a migration should look like when it is deleting shims rather than rewriting features.</p>
-        <p>I shipped ticketing features in the same window. The roadmap did not freeze behind the upgrade.</p>
-      </article>
-
-    </div>
+  <section class="t s22" id="otp">
+    <div><h2>Login without the SMS code</h2><p style="margin-top:10px">Login time halved, signup conversion up 25%+. Tap the code to drop it.</p></div>
+    <button id="code" aria-pressed="false" aria-label="Replace the six-digit code with one tap"><i>4</i><i>0</i><i>7</i><i>1</i><i></i><i></i><span>Continue</span></button>
   </section>
 
-  <section class="row">
-    <div class="rail"><div>How I work</div></div>
-    <div>
-      <p>I write a design spec and an implementation plan before the code, and I got the backend team doing the same. Twenty of them so far, three over 980 lines, plus change notes handed to the mobile team ahead of every breaking release.</p>
-      <p>The habit earns its cost on exactly the work above. A payout system reviewed as a document before it exists is a system where someone can object to the double-payment risk while it is still free to fix. Two of the critical issues in the Cashfree work came out of my own review of my own spec, before any money moved.</p>
-    </div>
+  <section class="t s22" id="onb">
+    <h2>I wrote 91% of these 12,800 lines</h2>
+    <div class="lines" id="lines" aria-hidden="true"></div>
+    <div><p>Partner onboarding, 65 endpoints.</p><button class="more" data-open="d-onb">What it does</button></div>
   </section>
 
-  <section class="row">
-    <div class="rail"><div>Stack</div></div>
-    <div class="stack">
-      <div class="stack-row"><div class="stack-key">Backend</div><div class="stack-val">Node.js, Express, TypeScript, JavaScript. REST APIs, auth and RBAC, third-party integrations.</div></div>
-      <div class="stack-row"><div class="stack-key">Payments</div><div class="stack-val">Razorpay, Cashfree Payouts, Stripe, PayPal Commerce. Idempotency, reconciliation, signed webhooks.</div></div>
-      <div class="stack-row"><div class="stack-key">Data</div><div class="stack-val">MySQL, PostgreSQL, ClickHouse, Redis, MongoDB. Schema design, migrations, indexing and query optimization.</div></div>
-      <div class="stack-row"><div class="stack-key">Frontend</div><div class="stack-val">Angular v4 through v21, five major migrations. SSR, PWA, RxJS, design tokens, i18n and RTL.</div></div>
-      <div class="stack-row"><div class="stack-key">Infra</div><div class="stack-val">AWS, CDN, Nginx, PM2, Jenkins, GitLab CI, SonarQube.</div></div>
-    </div>
+  <section class="t s33" id="mr">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <div></div>
+    <div><h2>1,054</h2><p>merge requests from 30+ engineers, with me as final reviewer. One dot each.</p></div>
   </section>
 
-  <section class="row">
-    <div class="rail"><div>Path</div></div>
-    <div class="tl">
-      <div class="tl-row"><div class="tl-when">2025 &ndash; present</div><div class="tl-what"><b>Technical Lead</b>, Yelo and Growth Products. Five products, 19+ engineers.</div></div>
-      <div class="tl-row"><div class="tl-when">Dec 2023 &ndash; 2025</div><div class="tl-what"><b>Frontend Lead</b>, Yelo. Dashboard and customer storefront.</div></div>
-      <div class="tl-row"><div class="tl-when">Mar &ndash; Dec 2023</div><div class="tl-what"><b>Frontend Lead</b>, Hippo. Ran a 5&ndash;6 engineer team.</div></div>
-      <div class="tl-row"><div class="tl-when">Jan 2022 &ndash; Mar 2023</div><div class="tl-what"><b>Intern, then Software Engineer</b>. Payment gateways, multilingual and RTL.</div></div>
-      <div class="tl-row"><div class="tl-when">2018 &ndash; 2022</div><div class="tl-what"><b>B.E. Computer Engineering</b>, Thapar Institute of Engineering and Technology.</div></div>
-    </div>
+  <section class="t s33" id="team">
+    <ul><li>Yelo</li><li>AppVirality</li><li>GrowthScore</li><li>Benny</li><li>Insights Analytics</li></ul>
+    <p><b>The five products I lead.</b> I run the scrums and 45-day reviews, join client escalations, and got the backend team writing design specs before code: 20 so far.</p>
   </section>
 
-  <footer class="row">
-    <div class="rail"><div>Contact</div></div>
-    <div>
-      <p>lovendragupta2894@gmail.com &nbsp;&middot;&nbsp; <a href="https://linkedin.com/in/lovendra-gupta-63b03a16b">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="./Lovendra_Gupta_Resume.pdf">R&eacute;sum&eacute;</a></p>
-      <p style="margin-top:0.5rem">Best Performer (Tech), Jungleworks R&amp;R &mdash; Yelo twice, Hippo once.</p>
-    </div>
-  </footer>
+  </div>
+  <div class="wall free">
+  <section class="t rec" id="path"><h2>From intern to technical lead</h2><dl>
+    <div><dt>2025 to now</dt><dd>Senior Software Engineer, Technical Lead<span>Yelo and Growth Products</span></dd></div>
+    <div><dt>2023 to 2025</dt><dd>Frontend Lead, Yelo<span>Admin dashboard and storefront</span></dd></div>
+    <div><dt>2023</dt><dd>Frontend Lead, Hippo<span>Team of 5–6 engineers</span></dd></div>
+    <div><dt>2022 to 2023</dt><dd>Intern, then Software Engineer<span>Arabic support, payment gateways</span></dd></div>
+    <div><dt>2018 to 2022</dt><dd>B.E. Computer Engineering<span>Thapar Institute of Engineering and Technology</span></dd></div>
+  </dl></section>
+  <section class="t rec"><h2>What I work with</h2><dl>
+    <div><dt>Frontend</dt><dd>Angular 4 to 21, TypeScript, RxJS, SSR, PWA, design tokens, RTL</dd></div>
+    <div><dt>Backend</dt><dd>Node.js, Express, Python, REST APIs, webhooks, auth</dd></div>
+    <div><dt>Payments</dt><dd>Razorpay, Cashfree, Stripe, PayPal</dd></div>
+    <div><dt>Data</dt><dd>MySQL, PostgreSQL, ClickHouse, Redis, MongoDB</dd></div>
+    <div><dt>Delivery</dt><dd>AWS, CDN, Nginx, GitLab CI, SonarQube</dd></div>
+    <div><dt>Awards</dt><dd>Best Performer (Tech) at Jungleworks: Yelo twice, Hippo once</dd></div>
+  </dl></section>
 
+  <section class="t" id="bye"><div><p>Hiring, or just want to talk Angular?</p><h2>lovendragupta2894@gmail.com</h2></div><button class="btn quiet" id="copy">Copy email</button></section>
+  </div>
+</main>
 </div>
 
+<dialog id="d-pay" aria-labelledby="dp"><button class="x" aria-label="Close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button><h2 id="dp">Payouts that can’t pay twice</h2>
+  <p>Merchants on Yelo used to be paid by manual bank transfer. I replaced that with automated Cashfree payouts, from the design spec through to production.</p>
+  <p>The ledger row is written before the provider is called, so a crash can never leave money sent with no record of it. The code checks for an existing transfer, and a unique index in the database catches anything that slips past.</p>
+  <p>A transfer that is pending or paid blocks the next one. Only a failed transfer can be retried. If the provider never answers, the row stays pending until reconciliation settles it.</p>
+</dialog>
+<dialog id="d-onb" aria-labelledby="do"><button class="x" aria-label="Close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button><h2 id="do">Partner onboarding, start to finish</h2>
+  <p>The backend that takes a franchise partner from first login to a signed agreement: KYC, Razorpay instalments, e-signing, refunds and what happens when a partner lapses. The sales team has its own console with Google sign-in.</p>
+  <p>Sometimes a payment is captured but neither the app nor the webhook reports it. I added a recovery path: the record repairs itself the next time the partner opens the app, and an admin sweep catches the rest.</p>
+  <p>I also wrote the first automated tests that part of the backend had.</p>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Upgrades: an odometer driven by a range input */
+const apps = [
+  ['Hippo', [4,5,6,7,10,11,12,14,16], 'Eleven days', 'Twelve majors on a live support console. Builds got 30–40% faster.'],
+  ['Dashboard', [7,16,17], '956 files', 'In two stages. Pages load 30–50% faster, and 618 merge requests have landed on it since.'],
+  ['Storefront', [16,17], 'One major', 'Shipped with the UI rebuild. Load times fell 30–40%, helped by a CDN and AVIF move.'],
+  ['Checkout', [8,21], 'One day', 'Thirteen majors across 566 files, on the page where customers pay.'],
+];
+$('digits').innerHTML = '<span><i></i></span><span><i></i></span>'.replaceAll('<i></i>', `<i>${[...'0123456789'].map(n => `<b>${n}</b>`).join('')}</i>`);
+const [tens, ones] = $('digits').children;
+const show = v => {
+  const d = [Math.floor(v / 10), v % 10];
+  [tens, ones].forEach((s, i) => s.firstChild.style.transform = `translateY(${-d[i] * 10}%)`);
+  tens.style.display = v < 10 ? 'none' : '';
+  document.querySelectorAll('#scrub i').forEach(t => t.classList.toggle('on', +t.dataset.v <= v));
+};
+let roll;
+const play = i => {
+  const [, stops, n, d] = apps[i], a = stops[0], z = stops.at(-1), r = $('ver');
+  clearInterval(roll);
+  $('tabs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('up-n').textContent = n; $('up-d').textContent = d;
+  r.min = a; r.max = z;
+  $('scrub').querySelectorAll('i').forEach(e => e.remove());
+  $('scrub').insertAdjacentHTML('beforeend', stops.map(v => `<i data-v="${v}" style="left:calc(26px + (100% - 52px)*${(v - a) / (z - a)})"></i>`).join(''));
+  let k = calm ? stops.length - 1 : 0;
+  const step = () => { r.value = stops[k]; show(stops[k]); if (++k >= stops.length) clearInterval(roll); };
+  step();
+  if (k < stops.length) roll = setInterval(step, 420);
+};
+$('tabs').innerHTML = apps.map(([n]) => `<button type="button">${n}</button>`).join('');
+$('tabs').onclick = e => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) play(i); };
+$('ver').oninput = e => { clearInterval(roll); show(+e.target.value); };
+$('ver').onpointerdown = () => $('up').classList.add('drag');
+addEventListener('pointerup', () => $('up').classList.remove('drag'));
+play(0);
+
+/* Storefront: restyled only through --c, --sr and dir */
+const brand = [['Bottle', '#1f5c43'], ['Cobalt', '#2340b8'], ['Plum', '#6d1f4a'], ['Rust', '#a3401a']];
+$('sw').innerHTML = brand.map(([n, c], i) => `<input class="sw" type="radio" name="c" id="c-${n}" value="${c}" style="--s:${c}" aria-label="${n}" ${i ? '' : 'checked'}>`).join('');
+const words = {
+  en: { shop: 'Orchard', line: 'Picked this morning', bag: 'Basket', add: 'Add', of: ['Pear', 'Oranges', 'Plums'] },
+  ar: { shop: 'البستان', line: 'قُطفت هذا الصباح', bag: 'السلة', add: 'أضف', of: ['كمثرى', 'برتقال', 'برقوق'] },
+};
+const price = [6, 12, 14], qty = [1, 0, 1], pics = ['pear', 'oranges', 'plums'];
+let lang = 'en';
+const fmt = o => new Intl.NumberFormat(lang === 'ar' ? 'ar-AE' : 'en-AE', o);
+const money = n => fmt({ style: 'currency', currency: 'AED', maximumFractionDigits: 0 }).format(n);
+const counts = () => {
+  const w = words[lang];
+  $('ui').querySelector('.bag').textContent = `${w.bag} · ${money(qty.reduce((a, q, i) => a + q * price[i], 0))}`;
+  $('ui').querySelectorAll('.item button').forEach((b, i) => b.textContent = qty[i] ? `${w.add} · ${fmt().format(qty[i])}` : w.add);
+};
+const shop = () => {
+  const w = words[lang], u = $('ui');
+  u.lang = lang; u.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  u.innerHTML = `<header><b>${w.shop}</b><button type="button" class="bag" title="Empty the basket"></button></header><h3>${w.line}</h3>
+  <div class="items">${w.of.map((n, i) => `<div class="item"><div class="pic"><img src="${pics[i]}.webp" width="900" height="900" alt=""></div><div class="buy"><div><b>${n}</b><span>${money(price[i])}</span></div><button type="button" data-i="${i}" aria-label="${w.add} ${n}"></button></div></div>`).join('')}</div>`;
+  counts();
+};
+$('ui').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.i) qty[b.dataset.i]++; else qty.fill(0);
+  counts();
+};
+$('bench').oninput = ({ target: t }) => {
+  if (t.name === 'c') $('shop').style.setProperty('--c', t.value);
+  if (t.id === 'rad') $('shop').style.setProperty('--sr', t.value + 'px');
+  if (t.name === 'lang') { lang = t.value; shop(); }
+};
+$('bench').onsubmit = e => e.preventDefault();
+shop();
+
+/* Payouts: pending and paid both block the next transfer; only failed may retry */
+let state, sent, tries, timer;
+const say = (a, b) => {
+  $('say').innerHTML = `${a}<small>${b}</small>`;
+  $('rec').hidden = !(state === 'pending' && !timer);
+};
+const tally = () => `Pressed ${tries}×, sent ${sent}×`;
+const block = why => { say(why, tally()); $('till').classList.remove('nudge'); void $('till').offsetWidth; $('till').classList.add('nudge'); };
+const settle = ok => { timer = 0; state = ok ? 'paid' : 'failed'; say(ok ? 'Paid. The merchant has ₹4,200.' : 'Bank said no. You can retry this one.', tally()); };
+const start = () => { clearTimeout(timer); timer = 0; state = ''; sent = tries = 0; say('₹4,200 is due', 'Press it as often as you like'); };
+$('go').onclick = () => {
+  tries++;
+  if (state === 'pending') return block('Blocked. One is already on its way.');
+  if (state === 'paid') return block('Blocked. They’ve already been paid.');
+  const bank = document.querySelector('[name=bank]:checked').value;
+  state = 'pending'; sent++;
+  if (bank !== 'quiet') timer = setTimeout(() => settle(bank === 'ok'), 1400);
+  say(bank === 'quiet' ? 'Sent, but the bank hasn’t answered.' : 'Sending…', tally());
+};
+$('rec').onclick = () => { if (state === 'pending') { settle(true); $('go').focus(); } };
+$('again').onclick = start;
+start();
+
+/* Login */
+$('code').onclick = () => $('code').setAttribute('aria-pressed', $('code').getAttribute('aria-pressed') !== 'true');
+
+/* 100 lines, 91 of them mine */
+$('lines').innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${[7,19,28,41,53,60,72,85,94].includes(i) ? 'o' : ''}" style="width:${36 + (i * 37 + i * i * 11) % 64}%"></i>`).join('');
+
+/* 1,054 dots that make way for the pointer */
+const cv = $('dots'), cx = cv.getContext('2d');
+let pts = [], W, H, mx = -999, my = -999, live = 0;
+const lay = () => {
+  const q = Math.min(devicePixelRatio || 1, 2), b = cv.getBoundingClientRect();
+  W = b.width; H = b.height; cv.width = W * q; cv.height = H * q; cx.setTransform(q, 0, 0, q, 0, 0);
+  const x0 = 24, w = W - 48, h = H * (W < 420 ? .46 : .54), cols = Math.ceil(Math.sqrt(1054 * w / h)), g = w / (cols - 1);
+  pts = Array.from({ length: 1054 }, (_, i) => { const x = x0 + (i % cols) * g, y = 28 + Math.floor(i / cols) * g; return { x, y, hx: x, hy: y, r: g * .22 }; });
+  paint();
+};
+const paint = () => {
+  cx.clearRect(0, 0, W, H);
+  for (const p of pts) {
+    const far = Math.hypot(p.x - p.hx, p.y - p.hy);
+    cx.fillStyle = far > 2 ? '#ff6a58' : '#fff';
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+  }
+};
+const tick = () => {
+  let moving = false;
+  for (const p of pts) {
+    const dx = p.hx - mx, dy = p.hy - my, d = Math.hypot(dx, dy) || 1, f = d < 74 ? (74 - d) * .62 : 0;
+    const tx = p.hx + dx / d * f, ty = p.hy + dy / d * f;
+    p.x += (tx - p.x) * .16; p.y += (ty - p.y) * .16;
+    if (Math.abs(tx - p.x) + Math.abs(ty - p.y) > .05) moving = true;
+  }
+  paint();
+  live = moving ? requestAnimationFrame(tick) : 0;
+};
+const wake = () => { if (!live && !calm) live = requestAnimationFrame(tick); };
+$('mr').onpointermove = e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; wake(); };
+$('mr').onpointerleave = () => { mx = my = -999; wake(); };
+const ro = new ResizeObserver(lay); ro.observe(cv);
+
+/* Details and email */
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
+document.querySelectorAll('dialog').forEach(d => d.onclick = e => { if (e.target === d || e.target.closest('.x')) d.close(); });
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('lovendragupta2894@gmail.com'); $('copy').textContent = 'Copied'; }
+  catch { $('copy').textContent = 'Select it to copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy email', 1800);
+};
+}
+</script>
 </body>
 </html>
